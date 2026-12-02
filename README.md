@@ -6,7 +6,7 @@
 
 ![TryHackMe](https://img.shields.io/badge/TryHackMe-red?style=flat-square&logo=tryhackme&logoColor=white)
 ![Web Exploitation](https://img.shields.io/badge/Focus-Web%20%26%20AppSec-blueviolet?style=flat-square)
-![Writeups](https://img.shields.io/badge/Writeups-10-informational?style=flat-square)
+![Writeups](https://img.shields.io/badge/Writeups-11-informational?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
 
 </div>
@@ -29,7 +29,8 @@ Notes, screenshots, and full walkthroughs from CTF rooms and labs I've worked th
 | 🎮 GamingServer | TryHackMe | Web Exploitation / Privilege Escalation | 🟡 Medium | Directory fuzzing exposed an encrypted SSH key + custom wordlist → cracked passphrase → `lxd` group container escape to root | [Read →](GamingServer/README.md) |
 | 🐍 Python Playground | TryHackMe | Web Exploitation | 🔴 Hard | Client-side-only auth + reversible home-rolled hash + `__import__` blacklist bypass → RCE → SUID shell via shared `/mnt/log` mount to root | [Read →](PythonPlayground/README.md) |
 | 🕵️ h4cked | TryHackMe | Network Forensics / Web Exploitation | 🟢 Easy | FTP brute force (Hydra) → PHP web shell upload → sudo misconfiguration to root → Reptile LKM rootkit install attempt | [Read →](h4cked/README.md) |
- 
+| 🕵️ OhSINT | TryHackMe | OSINT | 🟢 Easy | Sensitive info exposure via public metadata and profiles (CWE-200) | [Read →](OhSINT/README.md) |
+
 ---
 
 > New writeups get added as a new folder + a new row here.
@@ -63,12 +64,14 @@ TryHackMe-writeups/
 │   └── images/
 ├── PythonPlayground/
 │   ├── README.md
-│   └── assets/
-└── h4cked/
+│   └── images/
+├── h4cked/
+│   ├── README.md
+│   └── images/
+└── OhSINT/
     ├── README.md
-    └── assets/
+    └── images/
 ```
-
 ## 🧭 How each writeup is organized
 
 Every room folder follows the same shape so they're easy to skim:

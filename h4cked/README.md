@@ -31,7 +31,7 @@ This one's two rooms in one. Task 1 hands you a `.pcap` and nothing else — a m
 
 **Spotting the attack.** Filtering the capture down to port 21 shows a wall of repeated `USER jenny` / `PASS <guess>` / `331` exchanges — a textbook FTP dictionary attack, one login attempt per connection, dozens of connections in a row. That pattern alone (one username, many passwords, many short-lived TCP streams) is the signature of **Hydra**, Van Hauser's brute-forcing tool.
 
-![Wireshark filtered to port 21 FTP traffic](assets/02-wireshark-port21.png)
+![Wireshark filtered to port 21 FTP traffic](images/02-wireshark-port21.png)
 
 Reassembling the FTP control stream shows every guessed password rejected with `530 Login incorrect` until one finally lands `230 Login successful`. That successful attempt is immediately followed by `PWD`, which the server answers with the FTP session's current working directory:
 
@@ -46,7 +46,7 @@ PWD
 257 "/var/www/html" is the current directory
 ```
 
-![Brute-force attempts and login over FTP](assets/04-ftp-bruteforce.png)
+![Brute-force attempts and login over FTP](images/04-ftp-bruteforce.png)
 
 **Finding the backdoor.** Right after logging in, the attacker switches to binary mode and uploads a file:
 
@@ -61,7 +61,7 @@ SITE CHMOD 777 shell.php
 
 Following the `ftp-data` stream (the actual file contents, separate from the FTP control channel) shows exactly what was uploaded: a copy of **pentestmonkey's classic PHP reverse shell**, with the attacker's IP and port already patched in.
 
-![ftp-data stream showing the uploaded shell.php source](assets/03-website-landing.png)
+![ftp-data stream showing the uploaded shell.php source](images/03-website-landing.png)
 
 Grepping the raw capture for path-like strings confirms the working directory from a different angle and also catches something that happens much later in the same capture — the attacker trying to build a kernel module:
 
@@ -72,7 +72,7 @@ Makefile:10: ../.config: No such file or directory
 make[1]: Leaving directory '/root/Reptile/userland'
 ```
 
-![strings grep across the pcap for directory artifacts](assets/01-strings-directory.png)
+![strings grep across the pcap for directory artifacts](images/01-strings-directory.png)
 
 **Following the actual intrusion.** Reassembling the reverse-shell TCP stream (the session the uploaded `shell.php` phones home on once requested) gives a full transcript of everything the attacker typed:
 
@@ -127,7 +127,7 @@ Flag's sitting exactly where the attacker had been working — inside the half-b
 cat /root/Reptile/flag.txt
 ```
 
-![Replicated privesc chain and the flag inside /root/Reptile](assets/05-privesc-flag.png)
+![Replicated privesc chain and the flag inside /root/Reptile](images/05-privesc-flag.png)
 
 ## What I actually learned
 
